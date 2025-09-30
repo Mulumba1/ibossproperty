@@ -1,0 +1,123 @@
+{% extends "user/base.html" %}
+
+{% block content %}
+
+{# Set the hero image URL cleanly here to avoid complex logic inside the HTML style attribute #}
+{% set hero_image_url = url_for("static", filename="uploads/" ~ property_item.images[0].filename) if property_item.images and property_item.images|length > 0 else url_for("static", filename="images/default-property.jpg") %}
+
+
+
+
+<main class="main">
+
+    <!-- Hero Section -->
+    <div class="container mt-4">
+        <div class="property-hero"
+            style="background: url('{{ hero_image_url }}') center/cover no-repeat;">
+            <div class="property-hero-overlay">
+                <div>
+                    <h1 class="fw-bold">{{ property_item.title }}</h1>
+                    <p class="mb-1 "><i class="fas fa-map-marker-alt me-2"></i>{{ property_item.city.name }}, {{ property_item.city.state.name }}</p>
+                    <h2 class="mb-1 fw-bold">₦{{ "{:,.2f}".format(property_item.price|float) }}</h2>
+                    <small>Ref: {{ property_item.ref }} | Status: 
+                        <span class="badge {% if property_item.purpose == 'sale' %}bg-success{% else %}bg-primary{% endif %}">{{ property_item.purpose|capitalize }}
+                        </span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        
+        <div class="row g-5">
+            
+            <!-- Left Side: Details & Gallery -->
+            <div class="col-lg-8">
+
+                <!-- Key Property Information (Restored from previous version) -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="text-uppercase text-navy border-bottom pb-2 mb-3">Property Overview</h5>
+                        <ul class="list-unstyled text-navy row">
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-bed me-2"></i>Bedrooms:</strong> {{ property_item.bedrooms or 'N/A' }}</li>
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-bath me-2"></i>Bathrooms:</strong> {{ property_item.bathrooms or 'N/A' }}</li>
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-ruler-combined me-2"></i>Area (sqm):</strong> {{ property_item.area_sqm or 'N/A' }}</li>
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-tag me-2"></i>Type:</strong> {{ property_item.category.name if property_item.category }}</li>
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-building me-2"></i>Purpose:</strong> {{ property_item.property_subtype }}</li>
+                            <li class="col-md-6 mb-2"><strong><i class="fas fa-map-marker-alt me-2"></i>Location:</strong> {{ property_item.city.name }}, {{ property_item.city.state.name }}</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body text-navy">
+                        <h5 class="text-uppercase text-navy border-bottom pb-2 mb-3">Description</h5>
+                        <p class="mb-0 text-justify">{{ property_item.description or "No description available" }}</p>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body text-navy">
+                        <h5 class="section-title border-bottom pb-2 mb-3">Features & Amenities</h5>
+                        {% if property_item.features %}
+                            {% for feature in property_item.features %}
+                                <span class="feature-badge">{{ feature.name }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No specific features listed for this property.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Image Gallery -->
+                {% if property_item.images|length > 1 %}
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="text-uppercase text-navy border-bottom pb-2 mb-3">Photo Gallery</h5>
+                        <div class="row g-3">
+                            {% for image in property_item.images %}
+                            <div class="col-6 col-md-4">
+                                <a href="{{ url_for('static', filename='uploads/' ~ image.filename) }}" data-gallery="property-gallery" class="glightbox">
+                                    <div class="card-img-container">
+                                        <img src="{{ url_for('static', filename='uploads/' ~ image.filename) }}" alt="{{ property_item.title }} Image {{ loop.index }}">
+                                    </div>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Right Side: Contact Card (Sticky) -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 90px;">
+                    <div class="card shadow-sm bg-light land-card">
+                        <div class="card-body text-center">
+                            <h4 class="text-uppercase text-navy mb-3">Interested in this property?</h4>
+                            <a href="{{ whatsapp_url }}" target="_blank" class="btn btn-success w-100 mb-2"><i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp</a>
+
+                            <a href="{{ email_url }}" class="btn btn-primary w-100">
+                            <i class="fas fa-envelope me-2"></i> Send Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+
+{% endblock content %}

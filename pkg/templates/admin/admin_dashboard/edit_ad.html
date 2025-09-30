@@ -1,0 +1,116 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-navy text-white p-4 rounded-top-4">
+            <!-- Dynamic header for better context -->
+            <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i> Editing Ad: {{ ad.title | default('Untitled Campaign') }}</h4>
+        </div>
+        <div class="card-body p-5">
+            <!-- Ensure method and enctype are set for form submission and file upload -->
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <!-- Section 1: Core Ad Details -->
+                <h5 class="text-navy mb-4 border-bottom pb-2">Content & Targeting</h5>
+                
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label for="title" class="form-label fw-bold">Ad Title</label>
+                        <input type="text" class="form-control rounded-3" id="title" name="title" 
+                               value="{{ ad.title }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="placement_type" class="form-label fw-bold">Placement Type</label>
+                        <select class="form-select rounded-3" id="placement_type" name="placement_type" required>
+                            <option value="sidebar" {% if ad.placement_type == 'sidebar' %}selected{% endif %}>Sidebar</option>
+                            <option value="in_content" {% if ad.placement_type == 'in_content' %}selected{% endif %}>In Content</option>
+                            <option value="banner" {% if ad.placement_type == 'banner' %}selected{% endif %}>Banner</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="link_url" class="form-label fw-bold">Destination URL</label>
+                    <input type="url" class="form-control rounded-3" id="link_url" name="link_url" 
+                           value="{{ ad.link_url }}" required>
+                    <div class="form-text">The full URL the user will be redirected to.</div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="alt_text" class="form-label fw-bold">Alt Text</label>
+                    <input type="text" class="form-control rounded-3" id="alt_text" name="alt_text" 
+                           value="{{ ad.alt_text }}">
+                    <div class="form-text">Short description for accessibility and SEO.</div>
+                </div>
+
+
+                <!-- Section 2: Scheduling & Status -->
+                <h5 class="text-navy mb-4 border-bottom pb-2 mt-4">Scheduling & Status</h5>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label for="start_date" class="form-label fw-bold">Start Date (Optional)</label>
+                        <!-- NOTE: Assuming your Flask view formats datetime objects to the HTML input string (YYYY-MM-DDTHH:MM) -->
+                        <input type="datetime-local" class="form-control rounded-3" id="start_date" name="start_date" 
+                               value="{{ ad.start_date }}"> 
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="end_date" class="form-label fw-bold">End Date (Optional)</label>
+                         <!-- NOTE: Assuming your Flask view formats datetime objects to the HTML input string (YYYY-MM-DDTHH:MM) -->
+                        <input type="datetime-local" class="form-control rounded-3" id="end_date" name="end_date"
+                               value="{{ ad.end_date }}">
+                    </div>
+                </div>
+
+                <div class="form-check form-switch mb-5 p-3 bg-light rounded-3">
+                    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" 
+                           {% if ad.is_active %}checked{% endif %} style="width: 2.5em; height: 1.5em;">
+                    <label class="form-check-label ms-2 fw-bold text-navy" for="is_active">
+                        AD STATUS: Active (Ready to display)
+                    </label>
+                </div>
+                
+                
+                <!-- Section 3: Image Management -->
+                <h5 class="text-navy mb-4 border-bottom pb-2 mt-4">Image Management</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Current Image</label><br>
+                        {% if ad.image_filename %}
+                            <div class="p-3 border rounded-3 bg-white d-inline-block">
+                                <img src="{{ url_for('static', filename='ads/' ~ ad.image_filename) }}" 
+                                     alt="{{ ad.alt_text or ad.title }}"
+                                     class="img-thumbnail rounded-3"
+                                     style="width: 180px; height: 120px; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning">No image currently uploaded.</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="image" class="form-label fw-bold">Upload New Image (Optional)</label>
+                        <input type="file" class="form-control rounded-3" id="image" name="image">
+                        <div class="form-text">Uploading a new file will replace the current ad image.</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end pt-4">
+                    <a href="{{ url_for('manage_ads') }}" class="btn btn-outline-secondary rounded-3 px-4 me-3">
+                        <i class="bi bi-x-lg me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-navy rounded-3 px-4 shadow-sm">
+                        <i class="bi bi-arrow-up-circle me-1"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

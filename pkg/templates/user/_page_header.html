@@ -1,0 +1,44 @@
+<section class="page-title-section position-relative text-center text-white py-5">
+  <!-- Background -->
+  <div class="page-title-bg position-absolute top-0 start-0 w-100 h-100"></div>
+  
+  <div class="container position-relative">
+    <h1 class="display-4 fw-bold mb-3">
+      {{ page_title }}
+    </h1>
+    <div class="title-underline mx-auto mb-3"></div>
+    <p class="lead text-light-50">
+      {{ page_subtitle }}
+    </p>
+  </div>
+</section>
+
+<style>
+.page-title-section {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title-bg {
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.5), 
+      rgba(0, 0, 0, 0.5)
+    ),
+    url('/static/images/house7.jpg') center/cover no-repeat;
+    
+  z-index: 0;
+}
+
+.page-title-section .container {
+  z-index: 1;
+}
+
+.title-underline {
+  width: 80px;
+  height: 4px;
+  background: #0d6efd; /* Bootstrap primary */
+  border-radius: 2px;
+}
+</style>

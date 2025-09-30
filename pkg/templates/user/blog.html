@@ -1,0 +1,157 @@
+{% extends "user/base.html" %}
+{% block content %}
+
+<style>
+/* Define the custom colors based on your site's theme */
+:root {
+    --navy-color: #1a365d; 
+    --warning-color: #bb8b10;
+}
+.text-navy { color: var(--navy-color) !important; }
+.btn-navy { background-color: var(--navy-color) !important; color: #fff; }
+
+/* 1. Image Aspect Ratio for consistent card height (16:9) */
+.news-img-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    overflow: hidden;
+    border-top-left-radius: calc(0.5rem - 1px);
+    border-top-right-radius: calc(0.5rem - 1px);
+}
+
+.news-img-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 2. Professional Hover Effect for Grid Cards */
+.blog-card-link:hover .card {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    transform: translateY(-5px);
+}
+.blog-card-link:hover img {
+    transform: scale(1.05);
+}
+
+/* 3. Style for the Older News List Item */
+.older-news-item {
+    padding: 1rem 0;
+    border-color: #eee;
+    transition: background-color 0.3s;
+}
+.older-news-item:hover {
+    background-color: #f8f9fa;
+}
+.older-news-item img {
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px;
+}
+.older-news-title {
+    font-size: 1.15rem;
+    color: var(--navy-color);
+    transition: color 0.3s;
+}
+.older-news-item:hover .older-news-title {
+    color: var(--warning-color);
+}
+
+</style>
+
+<main class="main-content">
+  {% include 'user/_page_header.html' with context %}
+
+<!-- Macro for Grid Layout (Recent/Featured) -->
+{% macro render_news_section(title, posts) %}
+<section class="py-5">
+  <div class="container text-center mb-5">
+    <h2 class="display-6 fw-bold text-navy border-bottom border-warning border-3 d-inline-block pb-1">{{ title }}</h2>
+  </div>
+  <div class="container">
+    <div class="row g-5 justify-content-center">
+      {% for post in posts %}
+      <!-- Updated to col-lg-4 and col-md-6 for wider, more readable cards -->
+      <div class="col-lg-4 col-md-6 d-flex">
+        <!-- Added blog-card-link and h-100 to make the entire card clickable and equal height -->
+        <a href="{{ url_for('blog_details', post_id=post.id) }}" class="text-decoration-none text-dark blog-card-link d-block h-100 w-100">
+          <div class="card h-100 shadow transition-shadow border-0">
+            {% if post.images %}
+            <!-- Uses 16:9 Aspect Ratio container -->
+            <div class="news-img-container">
+              <img src="{{ url_for('static', filename='uploads/' + post.images[0].filename) }}" alt="{{ post.title }}" class="card-img-top">
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+              
+              <p class="text-muted small mb-2">
+                <i class="far fa-calendar-alt me-1"></i> {{ post.created_at.strftime('%b %d, %Y') }}
+                | <i class="fas fa-user-edit ms-1 me-1"></i> {{ post.author_name or "iBoss Team" }}
+              </p>
+              
+              <h5 class="fw-bold text-navy mb-3">{{ post.title }}</h5>
+              
+              <p class="text-muted small flex-grow-1 text-justify">
+                <!-- Use striptags for cleaner snippet preview -->
+                {{ post.content | striptags | truncate(120, True) | safe }}
+              </p>
+              
+              <p class="mt-3 mb-0 fw-semibold text-navy">
+                Read More <i class="fas fa-chevron-right small ms-1"></i>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+
+{{ render_news_section("Recent News & Insights", recent_news) }}
+{{ render_news_section("Featured Stories", featured_news) }}
+
+<!-- Older News List -->
+<section class="py-5 bg-light">
+  <div class="container text-center mb-4">
+    <h3 class="fw-bold text-navy">Older Articles</h3>
+  </div>
+  <div class="container">
+    <ul class="list-group list-group-flush">
+      {% for post in older_news %}
+      <li class="list-group-item d-flex align-items-center older-news-item">
+        {% if post.images %}
+        <!-- Slightly larger image for better visibility -->
+        <img src="{{ url_for('static', filename='uploads/' + post.images[0].filename) }}" class="me-4 rounded-3 shadow-sm" style="object-fit: cover;">
+        {% endif %}
+        
+        <div class="flex-grow-1">
+          <a href="{{ url_for('blog_details', post_id=post.id) }}" class="text-decoration-none">
+            <p class="older-news-title fw-bold mb-1">{{ post.title }}</p>
+          </a>
+          <p class="text-muted small mb-0">
+            <i class="far fa-calendar-alt me-1"></i> {{ post.created_at.strftime('%B %d, %Y') }}
+          </p>
+        </div>
+        
+        <a href="{{ url_for('blog_details', post_id=post.id) }}" class="btn btn-sm btn-outline-navy fw-bold d-none d-sm-block">
+          Read
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+
+</main>
+
+
+{% endblock content %}

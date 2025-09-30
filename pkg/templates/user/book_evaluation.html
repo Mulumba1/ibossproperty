@@ -1,0 +1,76 @@
+
+{% extends "user/base.html" %}
+{% block content %}
+<main class="main-content">
+  <section class="page-heading py-5 text-center bg-light border-bottom">
+    <div class="container">
+      <h1 class="display-5 fw-bold text-navy mb-3">Book Evaluation Appointment</h1>
+      
+    </div>
+  </section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-3">
+          <div class="card-body p-5">
+            
+            <p class="text-center text-navy mb-4">Fill in the form below and we’ll get back to you promptly.</p>
+
+            <form method="POST" action="{{ url_for('book_evaluation') }}">
+              <!-- CSRF Token if using Flask-WTF -->
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <div class="row g-3">
+                <!-- First Name -->
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold text-navy">First Name</label>
+                  <input type="text" name="first_name" class="form-control" required>
+                </div>
+
+                <!-- Last Name -->
+                <div class="col-md-6">
+                  <label class="form-label text-navy fw-semibold">Last Name</label>
+                  <input type="text" name="last_name" class="form-control"  required>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <label class="form-label text-navy fw-semibold">Email</label>
+                  <input type="email" name="email" class="form-control"  required>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                  <label class="form-label text-navy fw-semibold">Phone</label>
+                  <input type="tel" name="phone" class="form-control"  required>
+                </div>
+
+                <!-- Subject -->
+                <div class="col-12">
+                  <label class="form-label text-navy fw-semibold">Subject</label>
+                  <input type="text" name="subject" class="form-control" value="Property Evaluation Booking" readonly>
+                </div>
+
+                <!-- Message -->
+                <div class="col-12">
+                  <label class="form-label text-navy fw-semibold">Additional Message</label>
+                  <textarea name="message" class="form-control" rows="4" placeholder="Tell us more about the property you to want evaluated..." required></textarea>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-lg btn-navy ">Submit Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+{% endblock content %}

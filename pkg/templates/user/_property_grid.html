@@ -1,0 +1,84 @@
+{% if purpose != "all" %}
+<!-- Toolbar above the property grid -->
+<div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+  <p class="text-navy mb-0">
+    Showing <span class="fw-semibold text-navy">{{ properties|length }}</span> of 
+    <span class="fw-semibold text-navy">{{ pagination.total }}</span> properties
+  </p>
+  <a href="{{ url_for('property_list') }}" class="btn btn-sm btn-outline-navy">
+    View All Properties &rarr;
+  </a>
+</div>
+{% endif %}
+
+
+<div class="row g-4 mb-5">
+  {% for property in properties %}
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm">
+      <a href="{{ url_for('property_details', id=property.id) }}">
+        <div class="card-img-wrapper position-relative">
+          {% if property.images %}
+            <img src="{{ url_for('static', filename='uploads/' ~ property.images[0].filename) }}" 
+                 alt="{{ property.title }}" class="img-fluid rounded-top">
+          {% else %}
+            <img src="{{ url_for('static', filename='img/placeholder.jpg') }}" 
+                 alt="No Image Available" class="img-fluid rounded-top">
+          {% endif %}
+        </div>
+      </a>
+      <div class="card-body">
+        <h6 class="card-title text-navy fw-bold">{{ property.title }}</h6>
+        <p class="property-price mb-1">₦{{ "{:,.2f}".format(property.price|float) }}</p>
+        <p class="property-location mb-2 text-navy">
+          <i class="fas fa-map-marker-alt me-1"></i>
+          {{ property.city.name if property.city else "Unknown City" }},
+          {{ property.city.state.name if property.city else "Unknown State" }}
+        </p>
+        <p class="small text-navy mb-2">
+        <span class="badge bg-dark">{{ property.category.name if property.category else "Uncategorized" }}</span>
+        <span class="badge bg-info text-dark">{{ property.property_type.name if property.property_type else "No Type" }}</span>
+         </p>
+        <p class="card-text text-navy mb-3">
+            {{ property.description[:80] if property.description else "No description" }}
+        </p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+                    <span class="badge {% if property.purpose == 'sale' %}bg-success{% else %}bg-primary{% endif %}">
+                      {{ property.purpose|capitalize }}
+                    </span>
+                    <a href="{{ url_for('property_details', id=property.id) }}" class="btn btn-outline-navy btn-sm">View</a>
+                  </div>
+      </div>
+      
+    </div>
+  </div>
+  {% else %}
+<div class="col-12">
+  <div class="text-center py-5">
+    <img src="{{ url_for('static', filename='images/noproperty.jpg') }}" 
+         alt="No Properties Found" 
+         class="img-fluid mb-4" 
+         style="max-width: 300px;">
+    <h4 class="text-navy fw-bold">No Properties Found</h4>
+    <p class="text-navy mb-3">We couldn’t find any properties matching your search. Try adjusting your filters or check back later.</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('property_list') }}" class="btn btn-navy">
+        View All Properties
+      </a>
+      <a href="{{ url_for('contact') }}" class="btn btn-outline-navy">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+
+</div>
+
+
+
+
+
+
+

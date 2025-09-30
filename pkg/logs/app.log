@@ -1,0 +1,120 @@
+[2025-09-28 23:20:32,644] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-28 23:20:35,156] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-28 23:23:07,716] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pix.jpg
+[2025-09-28 23:23:07,809] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-28 23:23:07,810] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-28 23:23:07,819] DEBUG in utils: Original watermark size: (500, 500)
+[2025-09-28 23:23:07,829] DEBUG in utils: Resized watermark size: (114, 114)
+[2025-09-28 23:23:07,830] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-28 23:23:07,831] DEBUG in utils: Circular mask applied.
+[2025-09-28 23:23:07,832] DEBUG in utils: Applying opacity: 128
+[2025-09-28 23:23:07,834] DEBUG in utils: Watermark position: (631, 886)
+[2025-09-28 23:23:07,838] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-28 23:23:07,847] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pix.jpg
+[2025-09-28 23:23:07,853] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro2.jpg
+[2025-09-28 23:23:07,894] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-28 23:23:07,895] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-28 23:23:07,902] DEBUG in utils: Original watermark size: (500, 500)
+[2025-09-28 23:23:07,911] DEBUG in utils: Resized watermark size: (114, 114)
+[2025-09-28 23:23:07,912] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-28 23:23:07,913] DEBUG in utils: Circular mask applied.
+[2025-09-28 23:23:07,914] DEBUG in utils: Applying opacity: 128
+[2025-09-28 23:23:07,916] DEBUG in utils: Watermark position: (631, 886)
+[2025-09-28 23:23:07,921] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-28 23:23:07,932] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro2.jpg
+[2025-09-28 23:23:07,939] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro3.jpg
+[2025-09-28 23:23:07,968] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-28 23:23:07,969] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-28 23:23:07,974] DEBUG in utils: Original watermark size: (500, 500)
+[2025-09-28 23:23:07,980] DEBUG in utils: Resized watermark size: (114, 114)
+[2025-09-28 23:23:07,981] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-28 23:23:07,982] DEBUG in utils: Circular mask applied.
+[2025-09-28 23:23:07,984] DEBUG in utils: Applying opacity: 128
+[2025-09-28 23:23:07,986] DEBUG in utils: Watermark position: (631, 886)
+[2025-09-28 23:23:07,987] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-28 23:23:07,998] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro3.jpg
+[2025-09-28 23:23:08,004] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro4.jpg
+[2025-09-28 23:23:08,031] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-28 23:23:08,032] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-28 23:23:08,036] DEBUG in utils: Original watermark size: (500, 500)
+[2025-09-28 23:23:08,046] DEBUG in utils: Resized watermark size: (114, 114)
+[2025-09-28 23:23:08,047] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-28 23:23:08,048] DEBUG in utils: Circular mask applied.
+[2025-09-28 23:23:08,048] DEBUG in utils: Applying opacity: 128
+[2025-09-28 23:23:08,050] DEBUG in utils: Watermark position: (631, 886)
+[2025-09-28 23:23:08,054] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-28 23:23:08,063] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090011-pro4.jpg
+[2025-09-29 11:33:45,678] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pix.jpg
+[2025-09-29 11:33:45,717] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-29 11:33:45,717] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-29 11:33:45,721] DEBUG in utils: Original watermark size: (399, 401)
+[2025-09-29 11:33:45,731] DEBUG in utils: Resized watermark size: (114, 115)
+[2025-09-29 11:33:45,732] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-29 11:33:45,732] DEBUG in utils: Circular mask applied.
+[2025-09-29 11:33:45,733] DEBUG in utils: Applying opacity: 128
+[2025-09-29 11:33:45,734] DEBUG in utils: Watermark position: (631, 885)
+[2025-09-29 11:33:45,736] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-29 11:33:45,751] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pix.jpg
+[2025-09-29 11:33:45,763] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro2.jpg
+[2025-09-29 11:33:45,814] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-29 11:33:45,816] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-29 11:33:45,820] DEBUG in utils: Original watermark size: (399, 401)
+[2025-09-29 11:33:45,831] DEBUG in utils: Resized watermark size: (114, 115)
+[2025-09-29 11:33:45,832] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-29 11:33:45,834] DEBUG in utils: Circular mask applied.
+[2025-09-29 11:33:45,834] DEBUG in utils: Applying opacity: 128
+[2025-09-29 11:33:45,836] DEBUG in utils: Watermark position: (631, 885)
+[2025-09-29 11:33:45,838] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-29 11:33:45,855] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro2.jpg
+[2025-09-29 11:33:45,864] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro3.jpg
+[2025-09-29 11:33:45,895] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-29 11:33:45,897] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-29 11:33:45,900] DEBUG in utils: Original watermark size: (399, 401)
+[2025-09-29 11:33:45,912] DEBUG in utils: Resized watermark size: (114, 115)
+[2025-09-29 11:33:45,912] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-29 11:33:45,914] DEBUG in utils: Circular mask applied.
+[2025-09-29 11:33:45,915] DEBUG in utils: Applying opacity: 128
+[2025-09-29 11:33:45,916] DEBUG in utils: Watermark position: (631, 885)
+[2025-09-29 11:33:45,919] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-29 11:33:45,936] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro3.jpg
+[2025-09-29 11:33:45,940] DEBUG in utils: Opening base image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro4.jpg
+[2025-09-29 11:33:45,980] DEBUG in utils: Base image size: (765, 1020)
+[2025-09-29 11:33:45,980] DEBUG in utils: Opening watermark image: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/images/watermarkimg.png
+[2025-09-29 11:33:45,982] DEBUG in utils: Original watermark size: (399, 401)
+[2025-09-29 11:33:45,989] DEBUG in utils: Resized watermark size: (114, 115)
+[2025-09-29 11:33:45,992] DEBUG in utils: Applying circular mask to watermark...
+[2025-09-29 11:33:45,994] DEBUG in utils: Circular mask applied.
+[2025-09-29 11:33:45,998] DEBUG in utils: Applying opacity: 128
+[2025-09-29 11:33:46,000] DEBUG in utils: Watermark position: (631, 885)
+[2025-09-29 11:33:46,002] DEBUG in utils: Watermark pasted onto base image.
+[2025-09-29 11:33:46,014] DEBUG in utils: Watermarked image saved to: C:\Users\Admin\OneDrive\Desktop\boss_property\pkg\static/uploads\IBP2025090012-pro4.jpg
+[2025-09-29 11:37:23,208] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 11:37:40,658] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:21:05,404] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:21:34,890] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:23:42,906] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:23:59,389] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:25:15,966] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:26:42,261] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:33:24,575] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:33:34,666] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:33:40,365] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:33:44,785] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:34:22,048] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:34:55,642] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:35:56,316] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:35:59,707] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:37:02,684] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:37:06,327] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:37:53,142] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:38:26,309] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:38:50,636] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:38:55,651] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:39:00,810] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:39:08,694] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:39:16,684] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:40:25,775] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 16:40:27,816] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 17:53:00,812] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 17:53:02,088] INFO in logging_config: Logging setup complete (DEBUG enabled).
+[2025-09-29 17:53:04,940] INFO in logging_config: Logging setup complete (DEBUG enabled).

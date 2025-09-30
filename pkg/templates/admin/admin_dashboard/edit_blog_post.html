@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+    <div class="card shadow-lg border-0 rounded-4 w-100" style="max-width: 900px;">
+        <div class="card-header bg-navy text-white fw-bold d-flex justify-content-between align-items-center p-4">
+            <h4 class="mb-0">Edit Blog Post</h4>
+            <i class="fa-solid fa-pen-to-square fa-2x"></i>
+        </div>
+        <div class="card-body p-5">
+            <form method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-4">
+                    <label for="title" class="form-label text-navy">Blog Title</label>
+                    <input type="text" name="title" id="title" class="form-control form-control-lg" value="{{ post.title }}" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="mytextarea" class="form-label text-navy">Content</label>
+                    <textarea id="mytextarea" name="content" class="form-control">{{ post.content }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="source_link" class="form-label text-navy">Source (Optional)</label>
+                    <input type="url" name="source_link" id="source_link" class="form-control form-control-lg" value="{{ post.source_link }}" placeholder="https://example.com/source">
+                    <div class="form-text mt-2">If this article is sourced externally, provide a reference link.</div>
+                </div>
+                
+                <hr class="my-4">
+
+                <div class="form-check form-switch mb-4">
+                    <input type="checkbox" name="is_featured" id="is_featured" class="form-check-input" role="switch" {% if post.is_featured %}checked{% endif %}>
+                    <label for="is_featured" class="form-check-label text-navy">Mark as Featured Post</label>
+                </div>
+
+                {% if post.images %}
+                    <div class="mb-4">
+                        <label class="form-label text-navy">Current Images</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for image in post.images %}
+                                <div class="image-container position-relative">
+                                    <img src="{{ url_for('static', filename='uploads/' + image.filename) }}" alt="Blog Image" class="img-thumbnail rounded" style="width: 120px; height: 120px; object-fit: cover;">
+                                    <button type="button" class="btn-close remove-image" data-image-id="{{ image.id }}"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="mb-5">
+                    <label for="image_upload" class="form-label text-navy">Upload New Images</label>
+                    <input type="file" name="images" id="image_upload" class="form-control" multiple>
+                </div>
+                
+                <button type="submit" class="btn btn-navy btn-lg w-100">Update Blog</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='tinymce/js/tinymce/tinymce.min.js') }}"></script>
+<script>
+    tinymce.init({
+        selector: '#mytextarea',
+        height: 500,
+        plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table',
+        toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image link | preview fullscreen',
+        branding: false,
+        menubar: 'file edit view insert format tools table',
+        image_title: true,
+        file_picker_types: 'image',
+        file_picker_callback: function(cb, value, meta) {
+            var input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
+            input.onchange = function() {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function() {
+                    var id = 'blobid' + (new Date()).getTime();
+                    var blobCache = tinymce.activeEditor.editorUpload.blobCache;
+                    var base64 = reader.result.split(',')[1];
+                    var blobInfo = blobCache.create(id, file, base64);
+                    blobCache.add(blobInfo);
+                    cb(blobInfo.blobUri(), { title: file.name });
+                };
+                reader.readAsDataURL(file);
+            };
+            input.click();
+        }
+    });
+</script>
+{% endblock %}

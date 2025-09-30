@@ -1,0 +1,216 @@
+{% extends "user/base.html" %}
+{% block content %}
+
+
+
+<main class="main-content">
+
+  
+{% include 'user/_page_header.html' with context %}
+  
+    <!-- Filter + Property Section -->
+  <section id="properties" class="py-5" style="background-color: #f1f3f5;">
+    <div class="container">
+      <div class="row">
+        
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+  <div class="filter-box shadow-sm p-3"
+       style="max-height: 80vh; overflow-y: auto; position: sticky; top: 80px; background: #fff; border-radius: 8px;">
+       
+    <h5 class="fw-bold text-navy mb-3">Filter Properties</h5>
+    <form method="GET" action="{{ url_for('property_list') }}">
+      
+      <!-- Search -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">Search</label>
+        <input type="text" name="q" class="form-control"
+               placeholder="Search by title, ref, or location"
+               value="{{ request.args.get('q', '') }}">
+      </div>
+      
+      <!-- Category -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">Category</label>
+        <select name="category" class="form-select text-navy">
+          <option value="">All</option>
+          {% for category in categories %}
+          <option value="{{ category.id }}" {% if request.args.get('category') == category.id|string %}selected{% endif %}>
+            {{ category.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Property Type -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">Property Type</label>
+        <select name="type" class="form-select text-navy">
+          <option value="">All</option>
+          {% for t in types %}
+          <option value="{{ t.id }}" {% if request.args.get('type') == t.id|string %}selected{% endif %}>
+            {{ t.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- State -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">State</label>
+        <select name="state" class="form-select text-navy">
+          <option value="">All</option>
+          {% for state in states %}
+          <option value="{{ state.id }}" {% if request.args.get('state') == state.id|string %}selected{% endif %}>
+            {{ state.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Purpose -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">Purpose</label>
+        <select name="purpose" class="form-select text-navy">
+          <option value="">Any</option>
+          <option value="sale" {% if request.args.get('purpose') == "sale" %}selected{% endif %}>For Sale</option>
+          <option value="rent" {% if request.args.get('purpose') == "rent" %}selected{% endif %}>For Rent</option>
+        </select>
+      </div>
+
+      <!-- Price Range -->
+      <div class="mb-3">
+        <label class="form-label text-navy fw-semibold">Price Range (₦)</label>
+        <div class="d-flex gap-2">
+          <input type="number" name="min_price" class="form-control" placeholder="Min" value="{{ request.args.get('min_price', '') }}">
+          <input type="number" name="max_price" class="form-control" placeholder="Max" value="{{ request.args.get('max_price', '') }}">
+        </div>
+      </div>
+
+     
+
+      <!-- Submit -->
+      <button type="submit" class="btn text-white w-100 btn-navy">Apply Filters</button>
+    </form>
+  </div>
+      </div>
+        
+        <!-- Property Listings -->
+        <div class="col-lg-9">
+
+          <!-- Sorting -->
+          <form method="GET" action="{{ url_for('property_list') }}" class="sort-bar mb-3">
+            <label for="sort">Sort by:</label>
+            <select id="sort" name="sort" class="form-select text-navy w-auto" onchange="this.form.submit()">
+              <option value="newest" {% if request.args.get('sort') == "newest" %}selected{% endif %}>Newest</option>
+              <option value="price_low" {% if request.args.get('sort') == "price_low" %}selected{% endif %}>Price: Low → High</option>
+              <option value="price_high" {% if request.args.get('sort') == "price_high" %}selected{% endif %}>Price: High → Low</option>
+            </select>
+          </form>
+
+          <!-- Property Cards -->
+          <div class="row g-4">
+            {% for property in properties %}
+            <div class="col-sm-6 col-lg-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <a href="{{ url_for('property_details', id=property.id) }}">
+                  <div class="card-img-wrapper position-relative">
+  {% if property.images %}
+    <img src="{{ url_for('static', filename='uploads/' ~ property.images[0].filename) }}" 
+         alt="{{ property.title }}" class="img-fluid rounded-top">
+  {% else %}
+    <img src="{{ url_for('static', filename='img/placeholder.jpg') }}" 
+         alt="No Image Available" class="img-fluid rounded-top">
+  {% endif %}
+
+  {% if property.is_distress %}
+    <span class="distress-badge">Distress Sale</span>
+  {% endif %}
+
+  {% if property.is_hotdeal %}
+    <span class="hotdeal-badge">Hot Deal</span>
+  {% endif %}
+</div>
+
+                </a>
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title fw-bold text-navy">{{ property.title }}</h6>
+
+                  <!-- Price -->
+                  <p class="property-price mb-1">₦{{ "{:,.2f}".format(property.price|float) }}</p>
+
+                  <!-- Location -->
+                  <p class="property-location mb-2 text-navy">
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    {{ property.city.name if property.city else "Unknown City" }},
+                    {{ property.city.state.name if property.city else "Unknown State" }}
+                  </p>
+
+                  <!-- Purpose + Category + Type -->
+                  <p class="small text-navy mb-2">
+                    <span class="badge bg-dark">{{ property.category.name if property.category else "Uncategorized" }}</span>
+                    <span class="badge bg-info text-dark">{{ property.property_type.name if property.property_type else "No Type" }}</span>
+                  </p>
+
+                  <p class="card-text text-navy mb-3">
+                    {{ property.description[:80] if property.description else "No description" }}
+                  </p>
+
+                  <div class="mt-auto d-flex justify-content-between align-items-center">
+                    <span class="badge {% if property.purpose == 'sale' %}bg-success{% else %}bg-primary{% endif %}">
+                      {{ property.purpose|capitalize }}
+                    </span>
+                    <a href="{{ url_for('property_details', id=property.id) }}" class="btn btn-outline-navy btn-sm">View</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+              <div class="alert alert-info">No properties found matching your criteria.</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center text-navy">
+    {% if properties.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for(request.endpoint, page=properties.prev_num, **request.args.to_dict()) }}">Previous</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    {% for p in properties.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+      {% if p %}
+        {% if p == properties.page %}
+          <li class="page-item active "><span class="page-link">{{ p }}</span></li>
+        {% else %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for(request.endpoint, page=p, **request.args.to_dict()) }}">{{ p }}</a>
+          </li>
+        {% endif %}
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if properties.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for(request.endpoint, page=properties.next_num, **request.args.to_dict()) }}">Next</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+
+</main>
+
+{% endblock %}

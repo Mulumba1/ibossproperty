@@ -1,0 +1,132 @@
+{% extends "user/base.html" %}
+
+{% block content %}
+
+<main class="container my-5 pt-5">
+    <header class="text-center py-5 rounded-4 shadow-sm bg-light mb-5">
+        <h1 class="display-4 fw-bold text-navy mb-3">{{ post.title }}</h1>
+        <p class="lead text-muted mb-0">
+            <small class="me-3"><i class="bi bi-person me-2"></i>By {{ post.author_name }}</small>
+            <small class="me-3"><i class="bi bi-calendar me-2"></i>{{ post.created_at.strftime('%B %d, %Y') }}</small>
+        </p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            {% if post.images and post.images|length > 0 %}
+                <img src="{{ url_for('static', filename='uploads/' + post.images[0].filename) }}"
+                     class="img-fluid rounded-4 shadow-sm mb-4"
+                     alt="{{ post.title }}"
+                     style="object-fit: cover; width: 100%; height: 450px;">
+            {% endif %}
+
+            <article class="text-navy" style="font-size: 1.1rem; line-height: 1.8;">
+                {{ post.content | safe }}
+            </article>
+
+            <div class="text-center my-5 p-4 bg-light rounded-4 shadow-sm border border-light-subtle">
+                <p class="text-muted small mb-2">Advertisement</p>
+                <a href="#" id="main-ad-link" target="_blank" class="d-block" 
+                   style="height: 120px; overflow: hidden; background-color: #e9ecef; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <img id="main-ad-image" src="" alt="Advertisement" class="img-fluid" 
+                         style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <span id="main-ad-placeholder" class="text-muted fw-bold">Loading Ad...</span>
+                </a>
+            </div>
+
+            {% if post.images|length > 1 %}
+            <h4 class="fw-bold text-navy mt-5 mb-3">Photo Gallery</h4>
+            {% endif %}
+
+            </div>
+
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                
+                <div class="bg-light p-4 rounded-4 shadow-sm mb-4 text-center">
+                    <p class="text-muted small mb-2">Advertisement</p>
+                    <a href="#" id="sidebar-ad-link" target="_blank" class="d-block" 
+                       style="height: 250px; overflow: hidden; background-color: #e9ecef; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <img id="sidebar-ad-image" src="" alt="Advertisement" class="img-fluid" 
+                             style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                        <span id="sidebar-ad-placeholder" class="text-muted fw-bold">Loading Ad...</span>
+                    </a>
+                </div>
+
+                <div class="bg-light p-4 rounded-4 shadow-sm mb-4">
+    <h5 class="fw-bold text-navy mb-3">Related Article</h5>
+    <ul class="list-unstyled">
+        <!-- Replace 'related_posts' with your actual list -->
+         {% for article in related_articles  %}
+        <li class="mb-3 border-bottom pb-2">
+
+            <a href="{{ url_for('blog_details', post_id=post.id) }}" class="text-decoration-none text-dark d-block">
+                
+                <p class="mb-0 fw-semibold text-navy">{{ article.title }}</p>
+            </a>
+        </li>
+        {% endfor %}
+        <!-- Fallback if no related posts are found -->
+        {% if not related_articles %}
+        <p class="text-muted small">No related articles found, but check out our archives!</p>
+        {% endif %}
+    </ul>
+</div>
+                    
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // NOTE: This route should be defined in your Flask application, e.g., in a main or API blueprint.
+    // The endpoint will call the get_random_ad_data function from utils.py on the server side.
+    const AD_API_ENDPOINT = '/api/ad/random'; // CHANGE THIS if your random ad route is different!
+
+    function loadRandomAd(adLinkElementId, adImageElementId, adPlaceholderId, placementType) {
+        // Append placement type to the API call
+        const fetchUrl = `${AD_API_ENDPOINT}?placement=${placementType}`;
+        
+        fetch(fetchUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Ad API call failed');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const adLink = document.getElementById(adLinkElementId);
+                const adImage = document.getElementById(adImageElementId);
+                const adPlaceholder = document.getElementById(adPlaceholderId);
+                
+                if (data.image_url && data.link_url) {
+                    // 1. Set the image source and alt text
+                    adImage.src = data.image_url;
+                    adImage.alt = data.alt_text;
+                    
+                    // 2. Set the click-tracking redirect URL
+                    adLink.href = data.link_url; 
+                    
+                    // 3. Show the image and hide the placeholder
+                    adImage.style.display = 'block';
+                    adPlaceholder.style.display = 'none';
+                } else {
+                    adPlaceholder.textContent = 'Ad slot currently unavailable';
+                }
+            })
+            .catch(error => {
+                console.error(`Error fetching ${placementType} ad:`, error);
+                document.getElementById(adPlaceholderId).textContent = 'Ad failed to load';
+            });
+    }
+
+    // Call the function for each ad slot on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        // Assuming your 'main' ad placement is 'banner' or 'in_content'
+        loadRandomAd('main-ad-link', 'main-ad-image', 'main-ad-placeholder', 'in_content'); 
+        
+        // Assuming your 'sidebar' ad placement is 'sidebar'
+        loadRandomAd('sidebar-ad-link', 'sidebar-ad-image', 'sidebar-ad-placeholder', 'sidebar'); 
+    });
+</script>
+{% endblock content %}

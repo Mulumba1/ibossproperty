@@ -1,0 +1,84 @@
+<div class="table-responsive">
+    <table class="table table-hover table-striped table-borderless">
+        <thead class="table-navy">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Title</th>
+                <th scope="col">Price</th>
+                <th scope="col">Location</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="propertyTable">
+            {% for property in properties.items %}
+            <tr>
+                <td>{{ property.ref }}</td>
+                <td>{{ property.title }}</td>
+                <td>₦{{ "{:,.2f}".format(property.price | float) }}</td>
+                <td>{{ property.city.name}}, {{ property.city.state.name }}</td>
+                <td>{{ property.category.name }}</td>
+                <td>
+                    {% if property.purpose == 'sale' %}
+                    <span class="badge bg-success">For Sale</span>
+                    {% elif property.purpose == 'rent' %}
+                    <span class="badge bg-info text-dark">For Rent</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Unknown</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('edit_property', id=property.id) }}" class="btn btn-navy btn-sm">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <button class="btn btn-danger btn-sm delete-button" data-property-id="{{ property.id }}"><i class="fas fa-trash"></i></button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if properties.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if properties.has_prev %}
+            <li class="page-item">
+                <a class="page-link pagination-link" href="#" data-page="{{ properties.prev_num }}">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="fas fa-chevron-left"></i> Previous</span>
+            </li>
+        {% endif %}
+
+        {% for page_num in properties.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == properties.page %}active{% endif %}">
+                    <a class="page-link pagination-link" href="#" data-page="{{ page_num }}">{{ page_num }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if properties.has_next %}
+            <li class="page-item">
+                <a class="page-link pagination-link" href="#" data-page="{{ properties.next_num }}">
+                    Next <i class="fas fa-chevron-right"></i>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">Next <i class="fas fa-chevron-right"></i></span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+

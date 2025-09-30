@@ -1,0 +1,166 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-navy">
+        <i class="fa fa-tachometer-alt"></i> Admin Dashboard
+    </h2>
+
+    <div class="row mb-4 ">
+        <div class="col-md-3">
+            <a href="{{ url_for('manage_properties') }}" class="text-decoration-none">
+                <div class="card p-3 bg-navy">
+                    <h5>Total Properties</h5>
+                    <h2>{{ total_properties }}</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 ">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#housesSale">
+                <h5>Houses for Sale</h5>
+                <h2>{{ houses_for_sale|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#landsSale">
+                <h5>Lands for Sale</h5>
+                <h2>{{ lands_for_sale|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#apartmentsRent">
+                <h5>Apartments for Rent</h5>
+                <h2>{{ apartments_for_rent|length }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#lagosProperties">
+                <h5>Lagos</h5>
+                <h2>{{ lagos_properties|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#abujaProperties">
+                <h5>Abuja</h5>
+                <h2>{{ abuja_properties|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#portHarcourt">
+                <h5>Port Harcourt</h5>
+                <h2>{{ port_properties|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 bg-navy" data-bs-toggle="collapse" data-bs-target="#otherStates">
+                <h5>Other States</h5>
+                <h2>{{ other_states|length }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="housesSale">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Houses for Sale</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = houses_for_sale %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="landsSale">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Lands for Sale</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = lands_for_sale %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="apartmentsRent">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Apartments for Rent</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = apartments_for_rent %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="lagosProperties">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Lagos</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = lagos_properties %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+     <div class="collapse" id="abujaProperties">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Abuja</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = abuja_properties %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="portHarcourt">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Port Harcourt</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = port_properties %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="collapse" id="otherStates">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="text-center">Other States</h5>
+            </div>
+            <div class="card-body">
+                {% set properties = other_states %}
+                {% include "admin/admin_dashboard/_property_table.html" %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="text-center">Recently Added Properties</h5>
+        </div>
+        <div class="card-body">
+            {% set properties = recent_properties %}
+            {% include "admin/admin_dashboard/_property_table.html" %}
+            <a href="{{ url_for('manage_properties') }}" class="btn btn-navy btn-sm">View All</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<table class="table table-striped table-hover">
+  <thead class="table-navy">
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Price</th>
+      <th>City</th>
+      <th>State</th>
+      <th>Category</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if properties %}
+      {% for property in properties %}
+      <tr>
+        <td>{{ property.ref }}</td>
+        <td>{{ property.title }}</td>
+        <td>₦{{ "{:,.2f}".format(property.price | float) }}</td>
+        <td>{{ property.city.name if property.city else 'N/A' }}</td>
+        <td>{{ property.city.state.name if property.city and property.city.state else 'N/A' }}</td>
+        <td>{{ property.category.name if property.category else 'N/A' }}</td>
+        <td>
+          {% if property.purpose == 'sale' %}
+            <span class="badge bg-success">For Sale</span>
+          {% elif property.purpose == 'rent' %}
+            <span class="badge bg-info text-dark">For Rent</span>
+          {% else %}
+            <span class="badge bg-secondary">Unknown</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td colspan="7" class="text-center text-muted">No properties found.</td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>

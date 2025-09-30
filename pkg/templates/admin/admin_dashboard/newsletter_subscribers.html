@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<div class="container-fluid py-4">
+  <div class="card shadow border-0">
+    <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Newsletter Subscribers</h5>
+      <span class="badge bg-warning text-dark">{{ subscribers|length }} Total</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-navy ">
+            <tr >
+              <th scope="col">S/No</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Date Subscribed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in subscribers %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ s.name if s.name else '-' }}</td>
+              <td>{{ s.email }}</td>
+              <td>{{ s.subscribed_at.strftime('%Y-%m-%d %H:%M') if s.subscribed_at else '—' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4" class="text-center text-muted py-3">
+                No subscribers found.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

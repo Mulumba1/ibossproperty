@@ -1,0 +1,153 @@
+{% extends "user/base.html" %}
+{% block content %}
+<style>
+        /* Fullscreen Background with Overlay */
+.auth-wrapper {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8));
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Form Card Styling */
+        .auth-card {
+            background-color: #fff;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-in-out;
+            padding: 2rem;
+        }
+
+        .auth-logo {
+            height: 80px;
+            width: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(26, 54, 93, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            height: calc(2.5rem + 10px);
+            border-radius: 8px;
+            font-size: 1rem;
+            padding-left: 3rem; /* Add padding for the icon */
+        }
+        
+        /* Icon within input field */
+        .input-group-text {
+            background-color: transparent;
+            border: none;
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+            z-index: 10;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .password-toggle:hover {
+            color: #1a365d;
+        }
+
+        /* Submit Button */
+        .btn-primary {
+            background-color: #1a365d;
+            border-color: #1a365d;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0d2238;
+            border-color: #0d2238;
+        }
+
+        /* Animation for the card */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+<section class="pt-5"></section>
+<main class="auth-page pt-5">
+<div class="auth-wrapper">
+    <div class="auth-card text-center">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="auth-logo mb-3">
+        <h3 class="mb-4" style="color: #1a365d;">Admin Login</h3>
+
+        <form method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <!-- Email Field -->
+            <div class="mb-3 text-start position-relative">
+                <label for="email" class="form-label">Enter your email address</label>
+                <div class="position-relative">
+                    <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="username@admin.com" required>
+                </div>
+            </div>
+
+            <!-- Password Field with Toggle -->
+            <div class="mb-3 text-start position-relative">
+                <label for="password" class="form-label">Enter your password</label>
+                <div class="position-relative">
+                    <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword()">
+                        <i class="fa-solid fa-eye" id="toggle-icon"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Checkbox and Forgot Password -->
+            <div class="mb-3 d-flex justify-content-between align-items-center">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                    <label class="form-check-label" for="remember">Remember me</label>
+                </div>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+    </div>
+</div>
+</main>
+
+
+
+
+
+
+{% endblock content %}

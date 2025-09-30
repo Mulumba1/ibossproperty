@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Admin Dashboard</title>
+  <meta name="description" content="Admin Dashboard for iBoss Property.">
+  <meta name="keywords" content="admin, dashboard, property management">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+
+  <link href="{{ url_for('static', filename='images/favicon.png') }}" rel="icon">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+  
+  <link href="{{ url_for('static', filename='css/admin.css') }}" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <header id="header" class="fixed-top d-flex align-items-center justify-content-between px-4">
+    <div class="d-flex align-items-center">
+      <button class="btn btn-sm btn-outline-light me-3 d-lg-none" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <a href="{{ url_for('admin_dashboard') }}" class="logo d-flex align-items-center">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="iBoss Logo">
+        <span class="d-none d-lg-block fw-bold ms-2 fs-5">iBoss Admin</span>
+      </a>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <a href="{{ url_for('manage_messages') }}" class="position-relative me-4 text-white">
+        <i class="fas fa-envelope fa-lg"></i>
+        {% if unread_messages > 0 %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ unread_messages }}
+          </span>
+        {% endif %}
+      </a>
+      
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="text-white fs-5 me-2 d-none d-md-block">Hi {{ session.get('admin_name', 'Admin') }}</span>
+          <img src="{{ url_for('static', filename='images/profile.jpeg') }}" alt="Admin Profile" class="admin-profile-img">
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li><a class="dropdown-item" href="{{ url_for('admin_settings') }}"><i class="fas fa-cog me-2"></i> Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="{{ url_for('admin_logout') }}"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <div class="d-flex" id="wrapper">
+
+    {% if current_admin %}
+      <div id="sidebar-wrapper" class="bg-navy-dark">
+        <div class="sidebar-heading text-white text-center py-4">Menu</div>
+        <div class="list-group list-group-flush">
+          <a href="{{ url_for('admin_dashboard') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'admin_dashboard' %}active-link{% endif %}">
+            <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+          </a>
+          <a href="{{ url_for('manage_properties') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'manage_properties' %}active-link{% endif %}">
+            <i class="fas fa-building me-2"></i> Property
+          </a>
+          <a href="{{ url_for('create_blog') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'create_blog' %}active-link{% endif %}">
+            <i class="fas fa-edit me-2"></i> Create Blog Post
+          </a>
+          <a href="{{ url_for('manage_blog') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'manage_blog' %}active-link{% endif %}">
+            <i class="fas fa-list me-2"></i> Blog Posts
+          </a>
+          <a href="{{ url_for('manage_ads') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'manage_ads' %}active-link{% endif %}">
+            <i class="fas fa-list me-2"></i> Advertisements
+          </a>
+           
+          <a href="{{ url_for('manage_messages') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'manage_messages' %}active-link{% endif %}">
+            <i class="fas fa-envelope me-2"></i> Messages
+          </a>
+          <a href="{{ url_for('newsletter_subscribers') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'newsletter_subscribers' %}active-link{% endif %}">
+            <i class="fas fa-envelope-open-text me-2"></i> Newsletter
+          </a>
+          <a href="{{ url_for('send_mail') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'send_mail' %}active-link{% endif %}">
+            <i class="fas fa-paper-plane me-2"></i> Send Email
+          </a>
+          <a href="{{ url_for('register_admin') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'register_admin' %}active-link{% endif %}">
+             <i class="fa-solid fa-user-plus me-1"></i> Add Admin
+          </a>
+          <a href="{{ url_for('admin_settings') }}" class="list-group-item list-group-item-action bg-navy-dark text-white {% if request.endpoint == 'admin_settings' %}active-link{% endif %}">
+            <i class="fas fa-cog me-2"></i> Settings
+          </a>
+          <a href="{{ url_for('admin_logout') }}" class="list-group-item list-group-item-action bg-navy-dark text-white">
+            <i class="fas fa-sign-out-alt me-2"></i> Logout
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+    <div id="page-content-wrapper" >
+      <div class="container-fluid  py-4">
+        {% block content %}
+        
+        
+        
+        {% endblock content %}
+      </div>
+    </div>
+    </div>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/swiper/swiper-bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+</html>

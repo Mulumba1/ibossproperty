@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="section" style="background-color: #f3e4bb;">
+ 
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-8 d-flex mx-auto">
+        <div class="card shadow-sm img-thumbnail">
+          {% if post.images %}
+          <img src="{{ url_for('static', filename='uploads/' + post.images[0].filename) }}" 
+
+                 class="card-img-top" 
+                 alt="{{ post.title }}" 
+                 style="max-height: 400px; object-fit: cover;">
+          {% endif %}
+          
+          <div class="card-body">
+            <p class="card-text">{{ post.content | safe }}</p>
+            
+            {% if post.source_link %}
+            <p><a href="{{ post.source_link }}" class="btn btn-secondary btn-sm" target="_blank">Source</a></p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Back to Blog List -->
+    <div class="text-center mt-4">
+      <a href="{{ url_for('manage_blog') }}" class="btn btn-navy">Back to Blog List</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
